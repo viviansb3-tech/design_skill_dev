@@ -34,7 +34,7 @@ def main():
         failures.append("Missing assets/rf-matte-guidelines.css")
     else:
         css_text = matte_css.read_text(encoding="utf-8")
-        for token in ["--rf-blue", "--rf-orange", "--rf-green", "--rf-ink", "--rf-page", "--rf-card", "--rf-field", "--rf-line"]:
+        for token in ["--rf-blue", "--rf-orange", "--rf-green", "--rf-ink", "--rf-page", "--rf-card", "--rf-field", "--rf-line", "--rf-space-1: 8px", "--rf-space-2: 16px", "--rf-space-3: 24px"]:
             if token not in css_text:
                 failures.append(f"assets/rf-matte-guidelines.css missing token {token}")
 

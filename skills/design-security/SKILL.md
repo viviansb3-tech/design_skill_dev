@@ -140,3 +140,9 @@ python3 .agents/skills/design-security/scripts/audit_design_consistency.py
 - **Zero Em-Dashes**: Never use `\u2014` in markup, scripts, or docs; use colons `:` or standard hyphens `-`.
 - **Zero Emojis**: Keep academic and technical interfaces distraction-free.
 - **Matte Finish**: Flat surfaces with 1px borders (`#CFC9BE` / `#3A4044`), zero drop shadows, zero glossy gradients.
+- **5 Spacing Rules**:
+  1. **One Scale**: `8px`, `16px`, `24px` (`--rf-space-1`, `--rf-space-2`, `--rf-space-3`).
+  2. **Group Things**: `8px` inside a group, `24px` between groups.
+  3. **One Margin**: Everything starts on the same left alignment line.
+  4. **Equal Padding**: Uniform padding on every side of a card (`16px` or `24px`).
+  5. **Room for Thumbs**: Buttons `>= 48px` tall with `8px` gap between them.

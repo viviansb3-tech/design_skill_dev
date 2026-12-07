@@ -221,3 +221,10 @@ The same pages and the same rules apply everywhere. Only layout and input style 
 python3 .agents/skills/design-security/scripts/audit_design_consistency.py
 node tests/matte-guidelines-verification.test.cjs
 ```
+
+## 5 Spacing Rules (Strict Layout Rhythm)
+1. **Pick one scale**: Only `8px`, `16px`, `24px` (`--rf-space-1`, `--rf-space-2`, `--rf-space-3`). No random spacing numbers.
+2. **Group things**: `8px` inside a group (`gap: 8px`), `24px` between groups (`margin-bottom: 24px` / `gap: 24px`).
+3. **One margin**: Everything in a stack starts on the exact same vertical alignment line.
+4. **Equal padding**: Uniform padding on every side of a card (`padding: 16px` or `padding: 24px`).
+5. **Room for thumbs**: Buttons at least `48px` tall (`min-height: 48px`; primary CTAs `54px`) with `8px` gap between adjacent buttons.
