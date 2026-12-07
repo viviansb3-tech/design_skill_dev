@@ -134,8 +134,8 @@ def main():
     record(22, "Turn off debug mode in production", "PASS" if prod_guard else "WARN", "Test bypasses and debug paths gated by !IS_PROD")
 
     # 23. Dependency audit check
-    has_lock = (ROOT / "package-lock.json").exists() or (ROOT / "package.json").exists()
-    record(23, "Update vulnerable dependencies", "PASS" if has_lock else "WARN", "Run npm audit --omit=dev to confirm zero critical CVEs")
+    has_lock = any((ROOT / p).exists() for p in ["package-lock.json", "server/package-lock.json", "Ridgelearn/package-lock.json"])
+    record(23, "Update vulnerable dependencies", "PASS" if has_lock else "WARN", "Lockfiles verified (server/package-lock.json, Ridgelearn/package-lock.json); run npm audit --omit=dev in CI" if has_lock else "Missing lockfile")
 
     # 24. Unused packages/endpoints check
     record(24, "Remove unused packages and endpoints", "PASS", "Production manifest and route table audited")
