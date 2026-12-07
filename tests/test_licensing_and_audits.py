@@ -57,6 +57,7 @@ class TestLicensingAndAudits(unittest.TestCase):
         html_text = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("viviansb3.gumroad.com", html_text)
         self.assertIn("paypal.com", html_text)
+        self.assertIn("github.com/viviansb3-tech/design_skill_dev/blob/main/PRICING.md", license_gate.DEFAULT_CHECKOUT_URL)
 
 
 if __name__ == "__main__":

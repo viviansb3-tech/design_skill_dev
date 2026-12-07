@@ -13,7 +13,7 @@ from pathlib import Path
 
 import ed25519_lite
 
-DEFAULT_CHECKOUT_URL = "https://viviansb3-tech.github.io/design_skill_dev/"
+DEFAULT_CHECKOUT_URL = "https://github.com/viviansb3-tech/design_skill_dev/blob/main/PRICING.md"
 PUBLIC_KEY_HEX = "ff69f50b76fa0a3f8f4088167ff0d426f4b5b74438785ca78d52a8708dcf70f8"
 OWNER_GITHUB_USER = "viviansb3-tech"
 
