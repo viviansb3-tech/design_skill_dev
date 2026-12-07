@@ -216,3 +216,8 @@ The same pages and the same rules apply everywhere. Only layout and input style 
 4. Confirm each role sees only its own data.
 5. Replace all demo behaviour with a real backend (accounts, saved data, emailed reset links) and remove "Demo only" notes.
 6. Have the school confirm the motto, contact details and the language list.
+7. Run automated site-wide design consistency verification:
+```sh
+python3 .agents/skills/design-security/scripts/audit_design_consistency.py
+node tests/matte-guidelines-verification.test.cjs
+```

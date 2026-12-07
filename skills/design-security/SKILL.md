@@ -23,6 +23,11 @@ Run the automated 25-point scanner from the repository root:
 python3 .agents/skills/design-security/scripts/audit_25_checks.py
 ```
 
+Run the automated site-wide design consistency verifier:
+```sh
+python3 .agents/skills/design-security/scripts/audit_design_consistency.py
+```
+
 ---
 
 ## The 25 Pre-Launch Security Checks & Exact Audit Prompts
