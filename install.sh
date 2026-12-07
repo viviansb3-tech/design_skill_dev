@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 mkdir -p "$TARGET_DIR"
 
-for skill_dir in "$SCRIPT_DIR/skills/security"/* "$SCRIPT_DIR/skills/design"/*; do
+for skill_dir in "$SCRIPT_DIR/skills/security"/* "$SCRIPT_DIR/skills/design"/* "$SCRIPT_DIR/skills/deploy"/*; do
   [ -d "$skill_dir" ] || continue
   name="$(basename "$skill_dir")"
   rm -rf "$TARGET_DIR/$name"

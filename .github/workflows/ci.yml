@@ -1,4 +1,4 @@
-name: design_skill_dev CI
+name: design_skill_dev Staged CI
 
 on:
   push:
@@ -6,7 +6,8 @@ on:
   pull_request:
 
 jobs:
-  verify:
+  stage_1_unit_tests:
+    name: "Stage 1: Licensing & Unit Tests"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +16,24 @@ jobs:
           python-version: "3.12"
       - name: Run licensing and audit unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+  stage_2_design_and_apple_audit:
+    name: "Stage 2: Apple UI/UX & Security Audit"
+    needs: stage_1_unit_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Run Apple UI/UX audit on docs storefront
         run: python3 skills/security/design-security/scripts/audit_apple_ui_ux.py
+
+  stage_3_release_package:
+    name: "Stage 3: Install & Package Verification"
+    needs: stage_2_design_and_apple_audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test global skill installer
+        run: ./install.sh /tmp/test-skills && test -f /tmp/test-skills/deploy-pipeline/SKILL.md
