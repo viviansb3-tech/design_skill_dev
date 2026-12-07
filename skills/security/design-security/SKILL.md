@@ -150,10 +150,13 @@ When executing this skill on any repository, **loop until all checks pass**:
 - **Zero Inline Styles**: Never use `style="..."` attributes in HTML; use external matte CSS classes.
 - **Zero Em-Dashes**: Never use `\u2014` in markup, scripts, or docs; use colons `:` or standard hyphens `-`.
 - **Zero Emojis**: Keep academic and technical interfaces distraction-free.
-- **Matte Finish**: Flat surfaces with 1px borders (`#CFC9BE` / `#3A4044`), zero drop shadows, zero glossy gradients.
+- **Matte Finish & Strong Contrast**: Flat surfaces with crisp 1px borders (`#BFB7AA` / `#444B50`), rich high-contrast flat colors (`#2C5270`, `#A86D2B`, `#4D6B42`, `#182026`), zero drop shadows, zero neon glow, zero glossy gradients.
 - **5 Spacing Rules**:
   1. **One Scale**: `8px`, `16px`, `24px` (`--rf-space-1`, `--rf-space-2`, `--rf-space-3`).
   2. **Group Things**: `8px` inside a group, `24px` between groups.
   3. **One Margin**: Everything starts on the same left alignment line.
   4. **Equal Padding**: Uniform padding on every side of a card (`16px` or `24px`).
   5. **Room for Thumbs**: Buttons `>= 48px` tall with `8px` gap between them.
+- **Search Recognition & SEO**:
+  - Every public landing page must have a unique `<title>`, `<meta name="description">`, `<meta name="keywords">` (researched high-intent local/category keywords), `<link rel="canonical">`, Open Graph tags, and `schema.org` JSON-LD on `index.html`.
+  - Keep `robots.txt` and `sitemap.xml` synchronized with public pages.

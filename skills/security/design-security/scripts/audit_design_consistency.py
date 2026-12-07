@@ -74,9 +74,13 @@ def main():
         index_html = (ROOT / "index.html").read_text(encoding="utf-8", errors="ignore") if (ROOT / "index.html").exists() else ""
         if 'id="ridgefield-hero-video"' not in index_html:
             failures.append("index.html missing permanent <video id=\"ridgefield-hero-video\">")
+        has_seo = '<meta name="description"' in index_html and '<meta name="keywords"' in index_html and 'application/ld+json' in index_html and (ROOT / "sitemap.xml").exists()
+        if not has_seo:
+            failures.append("index.html missing SEO description/keywords/JSON-LD or sitemap.xml")
         print(f"[{'PASS' if not missing_matte else 'FAIL'}] Matte CSS coverage: {len(pages) - len(missing_matte)}/{len(pages)} pages")
         print(f"[{'PASS' if not missing_theme else 'FAIL'}] Theme CSS/JS coverage: {len(pages) - len(missing_theme)}/{len(pages)} pages")
         print(f"[{'PASS' if 'id=\"ridgefield-hero-video\"' in index_html else 'FAIL'}] Permanent home page video hero intact")
+        print(f"[{'PASS' if has_seo else 'FAIL'}] SEO metadata, JSON-LD & sitemap.xml verified")
 
     print(f"[{'PASS' if not inline_style_pages else 'FAIL'}] Zero inline styles: {len(inline_style_pages)} violations")
     print(f"[{'PASS' if not emdash_pages else 'FAIL'}] Zero em-dashes: {len(emdash_pages)} violations")
