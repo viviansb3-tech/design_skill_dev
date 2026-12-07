@@ -11,7 +11,19 @@ description: >-
 
 # Apple UI/UX Design & Behavior System
 
-Every interface must feel calm, direct, legible, and physically responsive. Follow both the **Visual Rules (How Things Should Look)** and the **Behavioral Rules (How Things Should Behave)**.
+Every interface must feel calm, direct, legible, and physically responsive. Follow both the **Visual Rules (How Things Should Look)** and the **Behavioral Rules (How Things Should Behave)**, while adapting to what the user actually wants.
+
+## Part 0: Adapt to the User & Ask About Missing Info
+
+Never force a one-size-fits-all template. Before building or redesigning a UI:
+1. **Detect what is already known** from the workspace, Figma MCP (`get_design_context`), or user prompt.
+2. **Ask concise, targeted questions for any missing info** (use `ask_question` or a short bulleted list — skip questions already answered by the codebase):
+   - **Goal & Audience:** Who uses this screen (students, staff, SaaS customers, shoppers, mobile users) and what is the #1 task on this page?
+   - **Visual Finish:** Do you want **Apple HIG Translucent/Fluid** (`backdrop-filter` chrome + spring motion), **Calm Matte Paper** (flat surfaces, zero blur/borders/shadows), or a **Custom Brand Palette**?
+   - **Brand Assets:** Do you have primary/accent colors, typography, or a **Figma URL** to pull tokens from?
+   - **Device & Platform:** Desktop-first dashboard, mobile-first web app, or native iOS/macOS?
+   - **Light / Dark Mode:** Should it default to Light, Dark, or follow the user's system preference?
+3. **Adapt the rules below** to the user's answers (for example: if the user chooses Calm Matte Paper, keep Apple's 8pt grid, `44px` touch targets, optical typography, wayfinding, and zero-latency `:active` feedback while keeping surfaces flat and matte).
 
 ---
 

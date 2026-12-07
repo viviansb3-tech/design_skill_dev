@@ -9,10 +9,20 @@ description: >-
 
 # Design & Pre-Launch Security Skill
 
-Run all 25 pre-launch security checks and design invariant checks before deploying any application.
+Run all 25 pre-launch security checks, Apple UI/UX checks, and design invariant checks before deploying any application. Adapt the audit and UI recommendations to what the user wants, and ask targeted questions when key project context is missing.
 Remember:
 - Hiding an admin button in the UI does **not** protect an admin route.
 - Hiding an API key or secret in frontend JavaScript does **not** make it a secret.
+
+---
+
+## Adaptive Discovery & Missing-Info Questions
+
+Before applying changes or generating a client deliverable, inspect the repo first, then ask the user only for what is missing:
+1. **Visual & UX Direction:** Should the UI follow **Apple HIG Fluid/Translucent**, **Flat Matte Institutional**, or a **Custom Brand Guide** (or a Figma frame via `figma_figma`)?
+2. **Target Stack & MCPs:** Which backend/edge services are in scope (`Supabase`, `Cloudflare Workers`, `Vercel`, `Node/Express/SQLite`) so the matching MCP checks run?
+3. **Commercial / Deliverable Mode:** Is this for your own product, or are you preparing a **paid client Audit Certificate** (`--client-report`) that needs the client's name, domain, and your checkout/branding details?
+4. **Auth & Role Boundaries:** Which roles exist (`public`, `student`, `teacher`, `parent`, `admin`, `owner`) and which routes must fail closed?
 
 ---
 

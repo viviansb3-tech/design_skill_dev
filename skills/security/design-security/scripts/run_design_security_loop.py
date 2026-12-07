@@ -62,9 +62,10 @@ def check_mcp_servers() -> tuple[bool, str]:
     return True, f"MCPs ready: {available}"
 
 
-def write_client_report(report_path: Path, results: list[tuple[str, bool, float]], total_s: float, tier: str) -> None:
+def write_client_report(report_path: Path, results: list[tuple[str, bool, float]], total_s: float, tier: str, project_label: str = "", profile: str = "auto") -> None:
     """Generate a client-deliverable Apple-HIG-styled HTML Audit Certificate (Pro/Agency feature)."""
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    display_project = project_label.strip() or ROOT.name
     rows_html = "\n".join(
         f"<tr><td>{html.escape(label)}</td><td><span class='badge {'ok' if ok else 'fail'}'>{'PASS' if ok else 'FAIL'}</span></td><td>{elapsed:.2f}s</td></tr>"
         for label, ok, elapsed in results
@@ -95,7 +96,7 @@ def write_client_report(report_path: Path, results: list[tuple[str, bool, float]
   <main class="wrap">
     <section class="card">
       <h1>Pre-Launch Design, Apple UI/UX &amp; Security Certificate</h1>
-      <p class="muted">Project: {html.escape(ROOT.name)} | Generated: {now_str} | License Tier: {html.escape(tier)} | Duration: {total_s:.2f}s</p>
+      <p class="muted">Project: {html.escape(display_project)} | Profile: {html.escape(profile)} | Generated: {now_str} | License Tier: {html.escape(tier)} | Duration: {total_s:.2f}s</p>
     </section>
     <section class="card">
       <table>
@@ -112,12 +113,28 @@ def write_client_report(report_path: Path, results: list[tuple[str, bool, float]
     print(f"[PRO] Client Audit Certificate written to {report_path}")
 
 
+def run_interactive_intake(current_profile: str, current_project: str) -> tuple[str, str]:
+    """Ask the user for missing project preferences when --intake is enabled."""
+    print("\n=== ADAPTIVE INTAKE (press Enter to keep default) ===")
+    proj = input(f"Project / Client Name [{current_project or ROOT.name}]: ").strip() or current_project or ROOT.name
+    prof = input(f"Visual Profile (auto, apple-hig, matte, saas, ecommerce) [{current_profile}]: ").strip().lower() or current_profile
+    return prof, proj
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run design-security verification loop until all checks pass.")
     parser.add_argument("--max-iterations", type=int, default=5, help="Maximum loop iterations before failing")
     parser.add_argument("--skip-full-loop", action="store_true", help="Skip scripts/security_verification_loop.py")
     parser.add_argument("--client-report", type=str, default="", help="Write a client-deliverable HTML Audit Certificate (Pro/Agency)")
+    parser.add_argument("--profile", type=str, default="auto", choices=["auto", "apple-hig", "matte", "saas", "ecommerce"], help="Adapt checks & certificate to user's chosen profile")
+    parser.add_argument("--project-name", type=str, default="", help="Custom project or client name for Audit Certificate")
+    parser.add_argument("--intake", action="store_true", help="Prompt interactively for missing profile/client info")
     args = parser.parse_args()
+
+    profile = args.profile
+    project_name = args.project_name
+    if args.intake:
+        profile, project_name = run_interactive_intake(profile, project_name)
 
     lic = license_gate.get_active_license()
     if args.client_report:
@@ -162,7 +179,7 @@ def main():
         if all_passed:
             total_s = time.time() - loop_start
             if args.client_report:
-                write_client_report(Path(args.client_report), results, total_s, lic["tier"])
+                write_client_report(Path(args.client_report), results, total_s, lic["tier"], project_name, profile)
             print(f"\n[SUCCESS] ALL DESIGN, SECURITY & MCP CHECKS PASSED IN {total_s:.2f}s (Iteration {iteration})")
             sys.exit(0)
 
