@@ -1,0 +1,19 @@
+name: design_skill_dev CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run licensing and audit unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run Apple UI/UX audit on docs storefront
+        run: python3 skills/security/design-security/scripts/audit_apple_ui_ux.py

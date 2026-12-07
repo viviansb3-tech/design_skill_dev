@@ -1,32 +1,27 @@
 #!/usr/bin/env python3
 """
 Commercial License Gate for design_skill_dev
-Enables Open-Core monetization:
-- Community (Free): Design consistency, Apple UI/UX audit, and local security checks.
-- Pro / Agency / Enterprise: Client HTML Audit Certificates (--client-report),
-  CI/CD Gate enforcement (--ci-gate), and commercial multi-client licensing.
+Uses Ed25519 asymmetric public-key verification so keys can ONLY be issued by
+the holder of the private signing key (~/.design_skill_private_key or Worker secret).
 """
 
-import hashlib
-import hmac
+import base64
 import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_CHECKOUT_URL = "https://viviansb3.gumroad.com/l/design-skill-pro"
-PUBLIC_VERIFICATION_TAG = "design_skill_dev_v1"
+import ed25519_lite
+
+DEFAULT_CHECKOUT_URL = "https://viviansb3-tech.github.io/design_skill_dev/"
+PUBLIC_KEY_HEX = "ff69f50b76fa0a3f8f4088167ff0d426f4b5b74438785ca78d52a8708dcf70f8"
 OWNER_GITHUB_USER = "viviansb3-tech"
-
-
-def _get_signing_secret() -> str:
-    return os.environ.get("DESIGN_SKILL_SIGNING_SECRET", "ridgefield-design-skill-dev-public-verifier")
 
 
 def verify_license_key(key: str) -> tuple[bool, str, str]:
     """
-    Validate an HMAC-signed license key of the form:
-    RF-<TIER>-<YYYYMMDD>-<12HEX>
+    Validate an Ed25519-signed license key of the form:
+    RF-<TIER>-<YYYYMMDD>-<BASE32_SIG>
     Returns (valid, tier, reason).
     """
     raw = (key or "").strip().upper()
@@ -34,7 +29,7 @@ def verify_license_key(key: str) -> tuple[bool, str, str]:
     if len(parts) != 4 or parts[0] != "RF":
         return False, "community", "Invalid key format (expected RF-TIER-YYYYMMDD-SIGNATURE)"
 
-    _, tier, expiry_str, sig = parts
+    _, tier, expiry_str, sig_b32 = parts
     if tier not in {"PRO", "AGENCY", "ENTERPRISE"}:
         return False, "community", f"Unknown tier: {tier}"
 
@@ -46,9 +41,15 @@ def verify_license_key(key: str) -> tuple[bool, str, str]:
     if expiry_dt < datetime.now(timezone.utc):
         return False, "community", f"License expired on {expiry_str}"
 
-    payload = f"{PUBLIC_VERIFICATION_TAG}:{tier}:{expiry_str}".encode("utf-8")
-    expected_sig = hmac.new(_get_signing_secret().encode("utf-8"), payload, hashlib.sha256).hexdigest()[:12].upper()
-    if not hmac.compare_digest(sig, expected_sig):
+    try:
+        pad = "=" * ((8 - len(sig_b32) % 8) % 8)
+        signature = base64.b32decode(sig_b32 + pad)
+    except Exception:
+        return False, "community", "Malformed license signature"
+
+    payload = f"design_skill_dev_v1:{tier}:{expiry_str}".encode("utf-8")
+    pub_key = bytes.fromhex(os.environ.get("DESIGN_SKILL_PUBLIC_KEY", PUBLIC_KEY_HEX))
+    if not ed25519_lite.verify(signature, payload, pub_key):
         return False, "community", "License signature verification failed"
 
     return True, tier.lower(), f"Active {tier} license (valid through {expiry_str})"
@@ -68,6 +69,7 @@ def is_owner_environment() -> bool:
 
 def get_active_license() -> dict:
     """Resolve current license tier from env var, ~/.design_skill_license, or owner repo."""
+    checkout_url = os.environ.get("DESIGN_SKILL_CHECKOUT_URL", DEFAULT_CHECKOUT_URL)
     key = os.environ.get("DESIGN_SKILL_LICENSE_KEY", "").strip()
     if not key:
         lic_file = Path.home() / ".design_skill_license"
@@ -77,22 +79,22 @@ def get_active_license() -> dict:
     if key:
         valid, tier, msg = verify_license_key(key)
         if valid:
-            return {"licensed": True, "tier": tier, "message": msg, "checkout_url": DEFAULT_CHECKOUT_URL}
-        return {"licensed": False, "tier": "community", "message": msg, "checkout_url": DEFAULT_CHECKOUT_URL}
+            return {"licensed": True, "tier": tier, "message": msg, "checkout_url": checkout_url}
+        return {"licensed": False, "tier": "community", "message": msg, "checkout_url": checkout_url}
 
     if is_owner_environment():
         return {
             "licensed": True,
             "tier": "owner-enterprise",
             "message": "Owner workspace detected (all Pro & Agency features unlocked).",
-            "checkout_url": DEFAULT_CHECKOUT_URL,
+            "checkout_url": checkout_url,
         }
 
     return {
         "licensed": False,
         "tier": "community",
-        "message": "Community Free tier. Upgrade for Pro client reports & CI/CD gates.",
-        "checkout_url": os.environ.get("DESIGN_SKILL_CHECKOUT_URL", DEFAULT_CHECKOUT_URL),
+        "message": "Community tier. Upgrade with PayPal for Pro client reports & CI/CD gates.",
+        "checkout_url": checkout_url,
     }
 
 
@@ -103,5 +105,5 @@ def require_pro_license(feature_name: str) -> tuple[bool, dict]:
     print(f"\n[PRO FEATURE] '{feature_name}' requires a Pro or Agency license.")
     print(f"  Current tier : {info['tier']}")
     print(f"  Get a license: {info['checkout_url']}")
-    print("  Activate     : export DESIGN_SKILL_LICENSE_KEY='RF-PRO-YYYYMMDD-XXXXXXXXXXXX'\n")
+    print("  Activate     : export DESIGN_SKILL_LICENSE_KEY='RF-PRO-YYYYMMDD-...' \n")
     return False, info

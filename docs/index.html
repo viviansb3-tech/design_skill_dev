@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>design_skill_dev | By Vivian Sibanda</title>
+  <style>
+    :root {
+      --bg-page: #E7E3DB;
+      --bg-card: #EEEBE4;
+      --bg-field: #DFDAD1;
+      --ink-primary: #182026;
+      --ink-muted: #454D54;
+      --btn-blue: #2C5270;
+      --btn-blue-hover: #224058;
+      --btn-ink: #F6F3EC;
+      --card-green: #C9D6BE;
+      --card-orange: #E2C6AA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #1C1F21;
+        --bg-card: #24282A;
+        --bg-field: #2C3134;
+        --ink-primary: #EAEBE8;
+        --ink-muted: #A4ACB1;
+        --btn-blue: #2C5270;
+        --btn-blue-hover: #224058;
+        --btn-ink: #F6F3EC;
+        --card-green: #2B3D26;
+        --card-orange: #4A3525;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card.tone-green { background: var(--card-green); }
+    .card.tone-orange { background: var(--card-orange); }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 16px; color: var(--ink-muted); }
+    p:last-child { margin-bottom: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 12px;
+      background: var(--btn-blue);
+      color: var(--btn-ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 140ms ease, transform 100ms ease-out;
+    }
+    .btn:hover { background: var(--btn-blue-hover); }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid #B98A55; outline-offset: 2px; }
+    .btn-secondary {
+      background: var(--bg-field);
+      color: var(--ink-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-page); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    pre {
+      margin: 16px 0 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-field);
+      overflow-x: auto;
+      font-size: 14px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>design_skill_dev</h1>
+      <p>Built by <strong>Vivian Sibanda</strong> while shipping Ridgefield Academy (71 pages across SQLite, Supabase, and Cloudflare Workers). Enforce calm matte UI, Apple 8pt/44px ergonomics, and 25 pre-launch security checks automatically.</p>
+      <div class="actions">
+        <a class="btn" href="#pricing">Get Pro or Agency via PayPal</a>
+        <a class="btn btn-secondary" href="https://github.com/viviansb3-tech/design_skill_dev">View Source on GitHub</a>
+      </div>
+      <pre>git clone https://github.com/viviansb3-tech/design_skill_dev && cd design_skill_dev && ./install.sh</pre>
+    </section>
+
+    <section id="pricing" class="grid">
+      <article class="card">
+        <h2>Personal / Open Source</h2>
+        <div class="price">$0</div>
+        <p>Core Apple UI/UX &amp; design guides plus local consistency checks for personal projects.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://github.com/viviansb3-tech/design_skill_dev">Install Free</a>
+        </div>
+      </article>
+
+      <article class="card tone-green">
+        <h2>Pro Builder</h2>
+        <div class="price">$29/mo</div>
+        <p>Full 25-point security audit, Apple UI/UX gate, MCP loop, and client Audit Certificates (or $149/yr).</p>
+        <div class="actions">
+          <a class="btn" id="paypalProBtn" href="https://www.paypal.com/checkoutnow" target="_blank" rel="noopener">Pay with PayPal ($29)</a>
+        </div>
+      </article>
+
+      <article class="card tone-orange">
+        <h2>Agency / Studio</h2>
+        <div class="price">$99/mo</div>
+        <p>Up to 10 seats, unlimited client sites, custom project Audit Certificates, and CI gates (or $499/yr).</p>
+        <div class="actions">
+          <a class="btn" id="paypalAgencyBtn" href="https://www.paypal.com/checkoutnow" target="_blank" rel="noopener">Pay with PayPal ($99)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>How PayPal Key Delivery Works</h2>
+      <p>Every paid license is signed with Vivian's private Ed25519 key (never stored in this repository). After checkout, activate with <code>export DESIGN_SKILL_LICENSE_KEY="RF-PRO-..."</code>.</p>
+    </section>
+  </main>
+</body>
+</html>

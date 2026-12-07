@@ -1,24 +1,27 @@
-# Pricing & Commercial Tiers
+# Pricing & Licensing
 
-`design_skill_dev` uses an **Open-Core** model: individuals can explore the core design rules free on personal projects, while commercial teams, agencies, and client-facing audits require a paid license.
+`design_skill_dev` is built so solo builders can learn and test for free, while agencies and commercial teams pay fairly for client-deliverable certificates and CI enforcement.
 
-| Tier | Price | Includes |
+| Plan | Price (USD via PayPal) | What You Get |
 | --- | --- | --- |
-| **Community (Free)** | `$0` | Core `apple-ui-ux`, `frontend-design`, and `taste-skill` guides; local design consistency check (`audit_design_consistency.py`) for personal/non-commercial projects. |
-| **Pro Individual** | `$29/mo` or `$149/yr` | Full **25-Point Pre-Launch Security Audit**, **Apple UI/UX Automated Gate**, **Continuous MCP Loop** (Figma + Supabase + Cloudflare), `--client-report` HTML Audit Certificates, and commercial rights for 1 developer. |
-| **Agency / Team** | `$99/mo` or `$499/yr` | Everything in Pro for up to **10 developers**, unlimited client websites, white-label client audit certificates, and CI/CD GitHub Action gating. |
-| **Enterprise** | `$1,500/yr` | Unlimited seats, air-gapped offline license keys, custom organization design/security rulesets, and dedicated compliance templates. |
+| **Personal / Open Source** | `$0` | Core `SKILL.md` guides (`apple-ui-ux`, `frontend-design`, `taste-skill`) and local design consistency checks on personal projects. |
+| **Pro Builder** | `$29 / month` or `$149 / year` | Full **25-Point Security Audit**, **Apple UI/UX Automated Gate**, **Continuous MCP Loop**, `--client-report` HTML Audit Certificates, and commercial rights for 1 builder. |
+| **Agency / Studio** | `$99 / month` or `$499 / year` | Everything in Pro for up to **10 seats**, unlimited client sites, custom `--project-name` certificates, and CI/CD release gates. |
+| **Custom / Enterprise** | `$1,500 / year` | Unlimited seats, air-gapped offline Ed25519 keys, and custom rulesets tailored to your stack. |
 
-## Productized Client Audit Service (Direct Revenue)
-Agencies and freelancers using **Pro** or **Agency** can run:
+## Turn Your Audits Into Client Revenue
+If you build websites or portals for clients, run:
 ```sh
-python3 ~/.agents/skills/design-security/scripts/run_design_security_loop.py --client-report client-audit-certificate.html
+python3 ~/.agents/skills/design-security/scripts/run_design_security_loop.py \
+  --profile apple-hig \
+  --project-name "Client Name" \
+  --client-report client-audit.html
 ```
-Export `client-audit-certificate.html` to PDF and deliver it as a **$500–$2,500 Pre-Launch Security & Apple UI/UX Audit** for client sites.
+Print `client-audit.html` to PDF and include it as a **Pre-Launch Security & Apple UI/UX Certificate** in your client handoff ($500–$2,500 value).
 
-## Activating a License
+## Activate Your Key
 ```sh
-export DESIGN_SKILL_LICENSE_KEY="RF-PRO-YYYYMMDD-XXXXXXXXXXXX"
-# Or save it once:
-echo "RF-PRO-YYYYMMDD-XXXXXXXXXXXX" > ~/.design_skill_license
+export DESIGN_SKILL_LICENSE_KEY="RF-PRO-YYYYMMDD-..."
+# Or save it once in your home directory:
+echo "RF-PRO-YYYYMMDD-..." > ~/.design_skill_license
 ```
