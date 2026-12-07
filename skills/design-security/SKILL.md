@@ -16,17 +16,28 @@ Remember:
 
 ---
 
-## Automated Pre-Launch Audit Script
+## Automated Pre-Launch Loop & Audit Scripts
 
-Run the automated 25-point scanner from the repository root:
+Run the continuous verification loop (runs design consistency, 25-point security, MCP bridge checks, and platform suites until everything passes):
+```sh
+python3 .agents/skills/design-security/scripts/run_design_security_loop.py
+```
+
+Or run individual checks:
 ```sh
 python3 .agents/skills/design-security/scripts/audit_25_checks.py
-```
-
-Run the automated site-wide design consistency verifier:
-```sh
 python3 .agents/skills/design-security/scripts/audit_design_consistency.py
 ```
+
+## Continuous Loop & MCP Connection Protocol
+
+When executing this skill on any repository, **loop until all checks pass**:
+1. Run `run_design_security_loop.py`.
+2. If any check fails or requires live platform verification, **connect the relevant MCP server** via `call_mcp_tool` (read its schema in `~/.gemini/antigravity/mcp/<serverName>/` first):
+   - **Figma (`figma_figma`)**: Use `get_design_context`, `get_variable_defs`, and `get_screenshot` to align UI spacing (`8 / 16 / 24`), matte tokens, and Figma frames; use `send_code_to_figma` to sync updates back.
+   - **Supabase (`supabase_mcp`)**: Use `list_tables`, `get_advisors`, and `execute_sql` to verify Row-Level Security (RLS) policies (Check #4) and storage/database lockdown (Check #20).
+   - **Cloudflare (`cloudflare_cloudflare`)**: Use `whoami`, `docs`, and `execute` to verify Worker routes, edge security headers (Check #19), and protected path rules (Check #20).
+3. Remediate every failed check and re-run `run_design_security_loop.py` until it exits `0` with `[SUCCESS]`.
 
 ---
 
